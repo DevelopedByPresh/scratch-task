@@ -1,0 +1,208 @@
+
+.page-wrapper {
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(70,35,20,0.65), rgba(50,20,10,0.85)),
+    url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFIcEjsCTKKSFqfCQytsDM1gE1SrqMb_lWiw&s');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  justify-content: center;
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+
+.center-wrap {
+  width: 100%;
+  max-width: 980px;
+  position: relative;
+}
+
+
+.card {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.card-bg {
+  width: 100%;
+  aspect-ratio: 16/10;
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+
+.left-panel {
+  width: 260px;
+  height: 430px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+
+.scratch-frame {
+  width: 420px;
+  height: 360px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.prize-slot {
+  font-size: clamp(22px, 6vw, 34px);
+  font-weight: 900;
+  color: gold;
+  text-shadow: 0 0 10px rgba(0,0,0,0.6);
+}
+
+.grid-item img {
+  width: clamp(55px, 22vw, 100px);
+  height: auto;
+}
+
+
+.flying-pill {
+  position: absolute;
+  top: 50px;
+  right: -200px;
+  padding: 8px 18px;
+  background: white;
+  color: black;
+  font-weight: 700;
+  border-radius: 999px;
+  white-space: nowrap;
+  z-index: 9999;
+  animation: flyAcross 15s linear forwards;
+  font-size: clamp(12px, 3.5vw, 16px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+}
+
+@keyframes flyAcross {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-160vw); }
+}
+
+
+.floating-footer {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 12px;
+  width: 100%;
+  max-width: 980px;
+  padding: 0 10px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  z-index: 1200;
+}
+
+.ticket-btn {
+  width: 100%;
+  max-width: 700px;
+  padding: 16px;
+  font-size: clamp(16px, 4vw, 18px);
+  border-radius: 10px;
+}
+
+
+
+.barrage-input {
+  width: clamp(120px, 30vw, 200px);
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.06);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+
+
+/* Phones under 900px */
+@media (max-width: 900px) {
+
+  .overlay {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 16px;
+    padding: 12px;
+  }
+
+  .left-panel {
+    width: 85%;
+    height: auto;
+    aspect-ratio: 3/4;
+    order: 2;
+  }
+  .scratch-frame {
+    width: 100%;             
+    max-width: 500px;         
+    min-width: 340px;        
+    aspect-ratio: 1 / 1;    
+    height: auto;
+    border-radius: 14px;
+  }
+
+  .grid-item img {
+    width: clamp(70px, 24vw, 110px);
+  }
+
+  .card-bg {
+    aspect-ratio: 9/12;
+  }
+
+  .floating-footer {
+    flex-direction: column;
+    gap: 8px;
+    bottom: 10px;
+  }
+
+  .ticket-btn {
+    width: 100% !important; 
+    max-width: 100% !important; 
+    padding: 20px !important;  
+    font-size: 20px !important; 
+    border-radius: 12px;
+  }
+}
+
+/* Extra small phones < 400px */
+@media (max-width: 400px) {
+
+  .scratch-frame {
+    width: 100%;
+    aspect-ratio: 1/1.1;
+  }
+
+  .left-panel {
+    width: 90%;
+  }
+
+  .flying-pill {
+    top: 25px;
+    padding: 6px 12px;
+  }
+}
